@@ -17,7 +17,7 @@ def main() -> None:
         page = browser.new_page(viewport={"width": 1024, "height": 1024},
                                 device_scale_factor=1)
         page.goto(HERE.joinpath("index.html").as_uri())
-        page.wait_for_timeout(600)
+        page.evaluate("document.fonts.ready")
         page.screenshot(path=str(HERE / "entry.png"))
         browser.close()
     print("wrote", HERE / "entry.png",
